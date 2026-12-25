@@ -221,6 +221,9 @@ fn main() -> Result<(), InputError> {
 				InputError::from
 			).unwrap_or_exit();
 		},
+		Commands::Clean { lib_dir, root_dir } => {
+			unimplemented!()
+		},
 		Commands::Export { packages, lib_dir, root_dir } => {
 			let atoms = get_atoms(&lib_dir);
 
