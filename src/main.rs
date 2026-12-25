@@ -602,6 +602,9 @@ fn main() -> Result<(), InputError> {
 			remove_file(
 				&format!("{}/groups/{}.json", lib_dir, group)
 			).unwrap_or_exit();
+		},
+		Commands::Setup { lib_dir } => {
+			unimplemented!()
 		}
 	}
 
