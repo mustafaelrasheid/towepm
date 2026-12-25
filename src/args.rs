@@ -18,6 +18,20 @@ pub struct Cli {
 
 #[derive(Subcommand)]
 pub enum Commands {
+	Update {
+		#[arg(
+			long,
+			default_value = concatcp!("/var/lib/", NAME),
+			env = concatcp!(map_ascii_case!(Case::Upper, NAME), "_LIBDIR"))
+		]
+		lib_dir: String,
+		#[arg(
+			long,
+			default_value = "",
+			env = concatcp!(map_ascii_case!(Case::Upper, NAME), "_ROOTDIR"))
+		]
+		root_dir: String,
+	},
 	RebuildLock {
 		#[arg(
 			long,

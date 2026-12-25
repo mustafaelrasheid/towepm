@@ -196,6 +196,9 @@ fn main() -> Result<(), InputError> {
 	let cli = Cli::parse();
 
 	match cli.command {
+		Commands::Update { lib_dir, root_dir } => {
+			unimplemented!()
+		},
 		Commands::RebuildLock { lib_dir } => {
 			let atoms = get_atoms(&lib_dir);
 
